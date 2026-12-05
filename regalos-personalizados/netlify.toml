@@ -1,3 +1,30 @@
 [build]
   command = "npm install --no-audit --no-fund && npm run build"
   publish = "dist"
+
+# ---------------------------------------------------------------------------
+# Cabeceras de seguridad (solo rigen en Netlify, no en `npm run dev`).
+# La política de contenido (CSP) permite EXACTAMENTE lo que usa la web:
+#   - propio sitio ('self'): HTML, JS, CSS y las fotos de respaldo de /productos
+#   - Sanity: datos (8jk0c5tu.apicdn.sanity.io, 8jk0c5tu.api.sanity.io) y fotos (cdn.sanity.io)
+#   - Google Maps: el mapa embebido de Contacto (iframe a www.google.com)
+#   - Google Fonts: hoja de estilos (fonts.googleapis.com) y archivos (fonts.gstatic.com)
+#   - wa.me y maps.app.goo.gl son solo enlaces: no necesitan permiso.
+# PENDIENTE: cuando se agregue una herramienta de estadísticas web, sumar su dominio
+# a script-src y connect-src (y a img-src si usa píxel). Si algo externo nuevo no
+# carga, mirar la consola del navegador: dice qué regla lo bloqueó.
+# ---------------------------------------------------------------------------
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; img-src 'self' data: https://cdn.sanity.io; font-src https://fonts.gstatic.com; connect-src 'self' https://8jk0c5tu.apicdn.sanity.io https://8jk0c5tu.api.sanity.io; frame-src https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    X-Frame-Options = "DENY"
+
+# Los archivos de /assets llevan un código en el nombre: se pueden guardar para siempre.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

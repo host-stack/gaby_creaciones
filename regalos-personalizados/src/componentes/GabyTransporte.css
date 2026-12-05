@@ -1,0 +1,294 @@
+/* Sección "Gaby Transporte" (marca invitada). Todas las clases llevan el
+   prefijo transporte-. El azul y el rojo salen del logo (medidos con
+   cuentagotas sobre el PNG) y solo se usan dentro de esta sección:
+   azul = botones, íconos y datos; rojo = solo el filete bajo el título. */
+
+.seccion.transporte {
+  /* Medidos del logo: rojo #DC2F2B (mediana de las letras GABY), azul #1F4077
+     (mediana de TRANSPORTE y de la cinta). Contrastes: blanco sobre azul 10,2:1;
+     azul sobre el círculo suave 8,6:1; rojo sobre blanco 4,7:1 (solo decorativo). */
+  --transporte-azul: #1f4077;
+  --transporte-azul-hover: #172f5a;
+  --transporte-azul-suave: #e9edf6;
+  --transporte-rojo: #dc2f2b;
+  background: var(--marco);
+  border-top: 1px solid var(--linea);
+  padding-block: 64px 104px; /* el aire de abajo es para el WhatsApp flotante */
+}
+
+@media (min-width: 1024px) {
+  .seccion.transporte {
+    padding-block: 112px 96px;
+  }
+}
+
+.transporte-interior {
+  display: grid;
+  justify-items: center;
+  grid-template-areas:
+    "logo"
+    "titulo"
+    "servicios"
+    "datos"
+    "botones";
+  max-width: calc(1040px + 2 * var(--margen));
+}
+
+/* ---------- Logo ---------- */
+
+.transporte-logo {
+  grid-area: logo;
+  display: block;
+  width: 200px;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  box-shadow: var(--sombra-logo);
+}
+
+/* ---------- Título ---------- */
+
+.transporte-titulo {
+  grid-area: titulo;
+  margin-top: 24px;
+  text-align: center;
+}
+
+.transporte-titulo h2 {
+  font-size: 2.25rem;
+}
+
+.transporte-filete {
+  display: block;
+  width: 40px;
+  height: 2px;
+  margin: 12px auto 0;
+  background: var(--transporte-rojo);
+}
+
+.transporte-titulo p {
+  margin: 16px auto 0;
+  max-width: 32ch;
+  color: var(--tinta-suave);
+}
+
+/* ---------- Tarjetas de servicio (no son links) ---------- */
+
+.transporte-servicios {
+  grid-area: servicios;
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.transporte-servicio {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-content: start;
+  align-items: start;
+  gap: 14px;
+  padding: 16px;
+  background: var(--crema);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-foto);
+}
+
+.transporte-icono {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: var(--transporte-azul-suave);
+  color: var(--transporte-azul);
+  border-radius: 50%;
+}
+
+.transporte-servicio h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.transporte-servicio p {
+  margin: 2px 0 0;
+  color: var(--tinta-suave);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+/* ---------- Zona y seguros ---------- */
+
+.transporte-datos {
+  grid-area: datos;
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.transporte-datos li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--tinta);
+  line-height: 1.5;
+}
+
+.transporte-datos svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--transporte-azul);
+}
+
+/* ---------- Botones de WhatsApp (dos números) ---------- */
+
+.transporte-botones {
+  grid-area: botones;
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  margin-top: 32px;
+}
+
+.transporte-boton {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 10px 20px;
+  background: var(--transporte-azul);
+  color: #ffffff;
+  border-radius: var(--radio-control);
+  text-decoration: none;
+}
+
+.transporte-boton:hover {
+  background: var(--transporte-azul-hover);
+}
+
+.transporte-boton:active {
+  transform: translateY(1px);
+}
+
+.transporte-boton:focus-visible {
+  outline: 2px solid var(--transporte-azul);
+  outline-offset: 3px;
+}
+
+.transporte-boton svg {
+  flex: none;
+}
+
+.transporte-boton-texto {
+  display: grid;
+  gap: 2px;
+  text-align: left;
+}
+
+.transporte-boton-nombre {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.transporte-boton-numero {
+  color: rgb(255 255 255 / 0.85);
+  font-size: 0.875rem;
+  line-height: 1.2;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .transporte-boton {
+    transition:
+      background-color 0.2s var(--ease),
+      transform 0.2s var(--ease);
+  }
+}
+
+/* ---------- Tablet (768 a 1023): una columna, tarjetas 2x2, botones lado a lado ---------- */
+
+@media (min-width: 768px) {
+  .transporte-servicios {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .transporte-servicio {
+    grid-template-columns: 1fr;
+    padding: 24px;
+  }
+
+  .transporte-botones {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    max-width: 560px;
+  }
+
+  .transporte-datos {
+    justify-content: center;
+    grid-template-columns: repeat(2, auto);
+    gap: 24px 40px;
+  }
+}
+
+/* ---------- Compu (1024 o más): logo a la izquierda, texto y botones a la derecha ---------- */
+
+@media (min-width: 1024px) {
+  .transporte-interior {
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      "logo titulo"
+      "logo botones"
+      "servicios servicios"
+      "datos datos";
+    justify-items: stretch;
+    column-gap: 56px;
+  }
+
+  .transporte-logo {
+    width: 280px;
+    align-self: center;
+  }
+
+  .transporte-titulo {
+    margin: 0;
+    align-self: end;
+    text-align: left;
+  }
+
+  .transporte-titulo h2 {
+    font-size: 2.75rem;
+  }
+
+  .transporte-filete {
+    margin-left: 0;
+  }
+
+  .transporte-titulo p {
+    margin-left: 0;
+    max-width: 48ch;
+  }
+
+  .transporte-botones {
+    align-self: start;
+    grid-template-columns: repeat(2, minmax(240px, max-content));
+    margin-top: 28px;
+    max-width: none;
+  }
+
+  .transporte-servicios {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 56px;
+  }
+
+  .transporte-datos {
+    margin-top: 32px;
+    grid-template-columns: repeat(2, auto);
+    justify-content: center;
+  }
+}

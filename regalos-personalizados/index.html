@@ -1,13 +1,52 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>regalos-personalizados</title>
+    <title>Gaby Creaciones | Regalos personalizados</title>
+    <meta
+      name="description"
+      content="Regalos personalizados en Minga Guazú: tazas, remeras, termos, quenchers y más. Pedidos por WhatsApp."
+    />
+
+    <!-- Vista previa al compartir: direcciones absolutas de https://gaby-creaciones.netlify.app -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PY" />
+    <meta property="og:site_name" content="Gaby Creaciones" />
+    <meta property="og:title" content="Gaby Creaciones - Regalos personalizados" />
+    <meta
+      property="og:description"
+      content="Regalos personalizados en Minga Guazú: tazas, remeras, termos, quenchers y más. Pedidos por WhatsApp."
+    />
+    <meta property="og:url" content="https://gaby-creaciones.netlify.app/" />
+    <meta property="og:image" content="https://gaby-creaciones.netlify.app/og-gaby-creaciones.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logo de Gaby Creaciones sobre fondo rosa" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Gaby Creaciones - Regalos personalizados" />
+    <meta
+      name="twitter:description"
+      content="Regalos personalizados en Minga Guazú: tazas, remeras, termos, quenchers y más. Pedidos por WhatsApp."
+    />
+    <meta name="twitter:image" content="https://gaby-creaciones.netlify.app/og-gaby-creaciones.jpg" />
+    <meta name="theme-color" content="#F7E5E1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600&family=Great+Vibes&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main class="cargando-catalogo" role="status" aria-live="polite">
+        <span class="cargando-filete" aria-hidden="true"></span>
+        <p class="cargando-texto">Cargando…</p>
+      </main>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
